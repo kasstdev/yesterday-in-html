@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yesterday in HTML — Daily Generative Art Gallery</title>
+  <style>
+    :root {
+      --bg: #08090d;
+      --surface: #11131b;
+      --surface-hover: #171a26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f4f8;
+      --muted: #98a0b3;
+      --accent: #ffd166;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% -10%, #171b2d 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-kicker {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 560px;
+      margin-top: 14px;
+      font-size: 1.02rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .stat {
+      text-align: right;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .featured {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 56px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .featured-stage {
+      position: relative;
+      min-height: 400px;
+      background: #05060a;
+      overflow: hidden;
+    }
+
+    .featured-stage iframe {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .featured-stage a.stage-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 18px;
+      background: linear-gradient(to top, rgba(8, 9, 13, 0.45), transparent 40%);
+      text-decoration: none;
+    }
+
+    .enter-pill {
+      background: rgba(10, 12, 18, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .featured-stage:hover .enter-pill {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .featured-info {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .featured-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 400;
+      margin-top: 12px;
+      line-height: 1.2;
+    }
+
+    .featured-subtitle {
+      color: var(--accent);
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+
+    .featured-note {
+      color: var(--muted);
+      margin-top: 16px;
+      font-size: 0.96rem;
+    }
+
+    .palette-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: #090b10;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      transition: color 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .card-visual {
+      height: 170px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .card-date {
+      background: rgba(8, 9, 13, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 400;
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .featured {
+        grid-template-columns: 1fr;
+      }
+      .featured-stage {
+        min-height: 290px;
+      }
+      .stat {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand-kicker">Daily Generative Exhibition</div>
+      <h1>Yesterday in HTML</h1>
+      <p class="subtitle">
+        One self-contained interactive HTML artwork every day—each piece interpreting a remarkable discovery, milestone, or moment from the day before.
+      </p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="piece-count">—</div>
+        <div class="stat-label">Artworks</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="latest-date">—</div>
+        <div class="stat-label">Latest Entry</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-label">Latest Exhibition</div>
+    <section id="featured-slot"></section>
+
+    <div class="section-label">Archive</div>
+    <section class="grid" id="archive-grid"></section>
+  </main>
+
+  <footer>
+    <span>Curated &amp; coded daily with HTML5, Canvas, SVG, and CSS.</span>
+    <a href="https://github.com/kasstdev/yesterday-in-html" target="_blank" rel="noopener">View on GitHub ↗</a>
+  </footer>
+
+  <script>
+    (() => {
+      const FALLBACK_GALLERY = [
+        {
+          date: "2026-12-05",
+          title: "Threshold of the Sun",
+          subtitle: "EPFL physicists crack a 44-year nuclear fusion plasma turbulence mystery",
+          category: "Physics & Energy",
+          file: "artworks/2026-12-05.html",
+          palette: ["#07080f", "#ff6b35", "#ffd166", "#38bdf8", "#a855f7"],
+          sourceTitle: "ScienceDaily — Nuclear fusion breakthrough could help unlock the power of the Sun on Earth",
+          sourceUrl: "https://www.sciencedaily.com/releases/2026/12/261202080914.htm",
+          note: "On December 5, 2026, physicists at EPFL unveiled a theory explaining the 44-year-old puzzle of how superheated tokamak plasma suddenly suppresses its own edge turbulence above a critical heating threshold—locking solar fire inside magnetic rings."
+        }
+      ];
+
+      function formatDate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+      }
+
+      function gradientFromPalette(palette = ["#111827", "#38bdf8", "#a855f7"]) {
+        const c0 = palette[0] || "#0b0d14";
+        const c1 = palette[1] || "#ff6b35";
+        const c2 = palette[2] || "#ffd166";
+        const c3 = palette[3] || "#38bdf8";
+        return `radial-gradient(circle at 28% 30%, ${c1}cc 0%, transparent 55%), radial-gradient(circle at 78% 72%, ${c3}aa 0%, transparent 55%), linear-gradient(135deg, ${c0} 0%, ${c2}44 100%)`;
+      }
+
+      function renderGallery(items) {
+        const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+        document.getElementById("piece-count").textContent = sorted.length;
+        document.getElementById("latest-date").textContent = sorted[0]?.date || "—";
+
+        const latest = sorted[0];
+        const featuredSlot = document.getElementById("featured-slot");
+        if (latest) {
+          featuredSlot.innerHTML = `
+            <article class="featured">
+              <div class="featured-stage" style="background: ${gradientFromPalette(latest.palette)};">
+                <iframe src="${latest.file}?embed=1" title="${latest.title}" loading="lazy"></iframe>
+                <a class="stage-overlay" href="${latest.file}">
+                  <span class="enter-pill">Enter Fullscreen ↗</span>
+                </a>
+              </div>
+              <div class="featured-info">
+                <div>
+                  <div class="meta-row">
+                    <span class="pill">${latest.category}</span>
+                    <span>${formatDate(latest.date)}</span>
+                  </div>
+                  <h2 class="featured-title">${latest.title}</h2>
+                  <p class="featured-subtitle">${latest.subtitle}</p>
+                  <p class="featured-note">${latest.note}</p>
+                  <div class="palette-row">
+                    ${(latest.palette || []).map(c => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join("")}
+                  </div>
+                </div>
+                <div class="actions">
+                  <a class="btn-primary" href="${latest.file}">Open Artwork →</a>
+                  ${latest.sourceUrl ? `<a class="btn-ghost" href="${latest.sourceUrl}" target="_blank" rel="noopener">Source ↗</a>` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        const grid = document.getElementById("archive-grid");
+        grid.innerHTML = sorted.map(item => `
+          <a class="card" href="${item.file}">
+            <div class="card-visual" style="background: ${gradientFromPalette(item.palette)};">
+              <span class="card-date">${item.date}</span>
+            </div>
+            <div class="card-body">
+              <div class="meta-row">
+                <span class="pill">${item.category}</span>
+              </div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-sub">${item.subtitle}</p>
+            </div>
+          </a>
+        `).join("");
+      }
+
+      fetch("gallery.json", { cache: "no-store" })
+        .then(res => (res.ok ? res.json() : FALLBACK_GALLERY))
+        .then(renderGallery)
+        .catch(() => renderGallery(FALLBACK_GALLERY));
+    })();
+  </script>
+</body>
+</html>
